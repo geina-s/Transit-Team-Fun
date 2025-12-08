@@ -1,8 +1,9 @@
 // Screen8.tsx
 import React from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity } from 'react-native';
-
+import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity, Pressable } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
 export default function Screen8() {
+      const navigation = useNavigation();
   return (
     <ScrollView
       style={styles.container}
@@ -30,9 +31,12 @@ export default function Screen8() {
           <Text style={styles.bannerSub}>Arrive by 5:33 pm</Text>
         </View>
 
-        <TouchableOpacity style={styles.endButton}>
-          <Text style={styles.endButtonText}>End</Text>
-        </TouchableOpacity>
+        <Pressable
+                  style={styles.endButton}
+                  onPress={() => navigation.navigate("Screen1")}
+                >
+                  <Text style={styles.endButtonText}>End</Text>
+                </Pressable>
       </View>
 
       {/* BUS LEG CARD */}
