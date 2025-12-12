@@ -16,9 +16,6 @@ export default function Screen6() {
   return (
     <ScrollView style={styles.container}>
 
-      {/* ===================================================== */}
-      {/* TOP GREEN AREA */}
-      {/* ===================================================== */}
       <View style={styles.topArea}>
 
         {/* Close Button */}
@@ -46,7 +43,7 @@ export default function Screen6() {
             </View>
           </View>
 
-          {/* Swap Arrows on the RIGHT side */}
+          {/* Swap Arrows */}
           <View style={styles.swapWrapper}>
             <Text style={styles.swapIcon}>⇅</Text>
           </View>
@@ -55,9 +52,7 @@ export default function Screen6() {
       </View>
 
 
-      {/* ===================================================== */}
-      {/* DEPART NOW + REFRESH ROW */}
-      {/* ===================================================== */}
+      {/* Depart now + refresh buttons */}
       <View style={styles.departRow}>
         <View style={styles.departNowBtn}>
           <Text style={styles.departNowText}>Depart now</Text>
@@ -68,12 +63,12 @@ export default function Screen6() {
         </View>
       </View>
 
+
       {/* Options Label */}
       <Text style={styles.optionsLabel}>Options</Text>
 
-      {/* ===================================================== */}
-      {/* FIRST OPTION CARD */}
-      {/* ===================================================== */}
+      {/* First option card */}
+
       <Pressable style={styles.optionCard} onPress={() => navigation.navigate("Screen7")}>
         <Text style={styles.timeRange}>5:05 pm - 5:20 pm</Text>
 
@@ -100,9 +95,9 @@ export default function Screen6() {
         </View>
       </Pressable>
 
-      {/* ===================================================== */}
-      {/* SECOND OPTION CARD */}
-      {/* ===================================================== */}
+
+      {/* Second option card */}
+
       <View style={styles.optionCard}>
         <Text style={styles.timeRange}>5:05 pm - 5:25 pm</Text>
 
@@ -136,9 +131,8 @@ export default function Screen6() {
   );
 }
 
-/* ===================================================== */
+
 /* STYLES */
-/* ===================================================== */
 
 const styles = StyleSheet.create({
   container: {
@@ -146,7 +140,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#F4F4F4",
   },
 
-  /* TOP SECTION */
 topArea: {
   backgroundColor: "#74A878",
   paddingTop: 25,

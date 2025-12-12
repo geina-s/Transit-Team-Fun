@@ -1,4 +1,3 @@
-// Screen8.tsx
 import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity, Pressable } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
@@ -9,22 +8,23 @@ export default function Screen8() {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
-      {/* MAP */}
+      {/* map image */}
       <View style={styles.mapContainer}>
         <Image
-          // change extension here if your file is .jpg instead of .png
           source={require('../assets/zoomedMap.png')}
           style={styles.mapImage}
           resizeMode="cover"
         />
 
         {/* Settings gear */}
-        <TouchableOpacity style={styles.settingsButton}>
-          <Text style={styles.settingsIcon}>⚙️</Text>
+        <TouchableOpacity style={styles.settingsButton}
+            onPress={() => navigation.navigate("settings")}
+                          >
+            <Text style={styles.settingsIcon}>⚙️</Text>
         </TouchableOpacity>
       </View>
 
-      {/* GREEN BANNER + END BUTTON */}
+      {/* Green banner and end button */}
       <View style={styles.bannerRow}>
         <View>
           <Text style={styles.bannerMain}>Leave in 10 mins</Text>
@@ -39,7 +39,7 @@ export default function Screen8() {
                 </Pressable>
       </View>
 
-      {/* BUS LEG CARD */}
+      {/* Bus card */}
       <View style={styles.cardWrapper}>
         <View style={[styles.legCard, styles.busCard]}>
           {/* Top row – route + time */}
@@ -68,16 +68,15 @@ export default function Screen8() {
         </View>
       </View>
 
-      {/* DOWN ARROW */}
       <Text style={styles.downArrow}>⬇️</Text>
 
-      {/* WALK LEG CARD */}
+      {/* Walk card */}
       <View style={styles.cardWrapper}>
         <View style={[styles.legCard, styles.walkCard]}>
           {/* Top row */}
           <View style={styles.legRow}>
             <Text style={styles.routeTitle}>Walk</Text>
-            <Text style={styles.highlightTime}>5:23 pm</Text>
+            <Text style={styles.dimTime}>5:23 pm</Text>
           </View>
 
           {/* Location line */}
@@ -86,7 +85,6 @@ export default function Screen8() {
             <Text style={styles.dimTime}>10 mins</Text>
           </View>
 
-          {/* Spacer row with colon, like the mock */}
           <View style={styles.legRow}>
             <Text style={styles.legText}>:</Text>
             <Text style={styles.dimTime}>{' '}</Text>
@@ -95,7 +93,7 @@ export default function Screen8() {
           {/* Final destination */}
           <View style={styles.legRow}>
             <Text style={styles.legText}>6343 Penn Ave  📍</Text>
-            <Text style={styles.highlightTime}>5:33 pm</Text>
+            <Text style={styles.dimTime}>5:33 pm</Text>
           </View>
         </View>
       </View>
@@ -109,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F4F4',
   },
   contentContainer: {
-    paddingBottom: 24, // ensures last card isn’t cut off
+    paddingBottom: 24,
   },
 
   /* MAP */
@@ -121,27 +119,29 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  settingsButton: {
-    position: 'absolute',
-    top: 18,
-    left: 18,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFFEE',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  settingsIcon: {
-    fontSize: 20,
-  },
+    settingsButton: {
+        position: 'absolute',
+        top: 20,
+        left: 20,
+        padding: 8,
+          width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: "#e0e0e0",
+        justifyContent: "center",
+        alignItems: "center",
+      },
+      settingsIcon: {
+        fontSize: 22,
+      },
 
-  /* BANNER + END BUTTON */
+
+  /* Banner and end button */
   bannerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 20,
-    marginTop: -40, // overlaps map like the mock
+    marginTop: -40,
     backgroundColor: '#235620',
     borderRadius: 25,
     paddingVertical: 14,
@@ -185,11 +185,11 @@ const styles = StyleSheet.create({
   },
   busCard: {
     borderWidth: 3,
-    borderColor: '#F4A7A7', // soft red
+    borderColor: '#F4A7A7',
   },
   walkCard: {
     borderWidth: 3,
-    borderColor: '#73C97E', // green
+    borderColor: '#73C97E',
   },
 
   legRow: {
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   },
   dimTime: {
     fontSize: 14,
-    color: '#666',
+    color: '#000000',
   },
   highlightTime: {
     fontSize: 14,
@@ -219,6 +219,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 32,
     marginTop: 10,
-    marginBottom: 6, // tighten space before green card
+    marginBottom: 6,
   },
 });

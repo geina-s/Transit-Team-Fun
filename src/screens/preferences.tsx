@@ -23,7 +23,7 @@ export default function preferences() {
   return (
     <View style={styles.container}>
 
-      {/* HEADER */}
+      {/* header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={styles.backArrow}>←</Text>
@@ -32,7 +32,7 @@ export default function preferences() {
         <View style={{ width: 25 }} />
       </View>
 
-      {/* ROUTE PREFS */}
+      {/* route prefs */}
       <Text style={styles.sectionTitle}>Route Preferences</Text>
 
       {routeOption("Fastest route", routePreference, setRoutePreference)}
@@ -44,7 +44,7 @@ export default function preferences() {
 
       <View style={styles.divider} />
 
-      {/* TRANSIT TYPE PREFS */}
+      {/* Transit type */}
       <Text style={styles.sectionTitle}>Transit Type Preferences</Text>
 
       {toggleRow("🚌", "Bus", bus, () => setBus(!bus))}
@@ -56,7 +56,7 @@ export default function preferences() {
 
       <View style={styles.divider} />
 
-      {/* PERSONAL PREFS */}
+      {/* Personal prefs */}
       <Text style={styles.sectionTitle}>Personal Preferences</Text>
 
       {prefEditable("Maximum Walking Duration", "15 min")}

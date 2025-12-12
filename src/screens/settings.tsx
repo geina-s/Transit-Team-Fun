@@ -5,7 +5,7 @@ export default function Settings({ navigation }) {
   return (
     <ScrollView style={styles.container}>
 
-      {/* HEADER */}
+      {/* header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Settings</Text>
 
@@ -18,7 +18,7 @@ export default function Settings({ navigation }) {
       </View>
 
 
-      {/* NOTIFICATIONS SECTION */}
+      {/* Notifications */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Notifications</Text>
 
@@ -33,7 +33,7 @@ export default function Settings({ navigation }) {
 
       <View style={styles.divider} />
 
-      {/* ACCESSIBILITY SECTION */}
+      {/* Accessibility */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Accessibility</Text>
 
@@ -52,7 +52,7 @@ export default function Settings({ navigation }) {
 
       <View style={styles.divider} />
 
-      {/* ACCOUNT SECTION */}
+      {/* Account */}
       <View style={styles.section}>
         <Pressable style={styles.item}>
           <Text style={styles.itemText}>My Account</Text>

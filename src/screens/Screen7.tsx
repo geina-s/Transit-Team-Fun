@@ -6,6 +6,7 @@ import {
   Image,
   ScrollView,
   Pressable,
+  TouchableOpacity
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -14,7 +15,7 @@ export default function Screen7() {
 
   return (
     <ScrollView style={styles.container}>
-      {/* MAP BACKGROUND */}
+      {/* Map image */}
       <View style={styles.mapContainer}>
         <Image
           source={require("../assets/alertedMap.png")}
@@ -23,9 +24,12 @@ export default function Screen7() {
         />
 
         {/* Settings Icon */}
-        <Pressable style={styles.settingsButton}>
-          <Text style={{ fontSize: 26 }}>⚙️</Text>
-        </Pressable>
+        <TouchableOpacity
+                    style={styles.settingsButton}
+                    onPress={() => navigation.navigate("settings")}
+                  >
+                    <Text style={styles.settingsIcon}>⚙️</Text>
+        </TouchableOpacity>
 
         {/* Red Close Button */}
         <Pressable
@@ -36,7 +40,7 @@ export default function Screen7() {
         </Pressable>
       </View>
 
-      {/* GREEN GO BOX */}
+      {/* Green GO box */}
       <View style={styles.greenBox}>
         <View>
           <Text style={styles.leaveText}>Leave in 10 mins</Text>
@@ -52,8 +56,8 @@ export default function Screen7() {
 
       </View>
 
-      {/* FIRST GREY CARD */}
-      <View style={[styles.card, { borderColor: "#f4aaaa" }]}>
+      {/* first grey card */}
+      <View style={[styles.card, { borderColor: "#FFB6C1" }]}>
         <Text style={styles.timeRange}>71A</Text>
         <Text style={styles.subtitle}>Outbound to Highland Park</Text>
 
@@ -72,10 +76,9 @@ export default function Screen7() {
         </View>
       </View>
 
-      {/* DOWN ARROW */}
       <Text style={styles.downArrow}>⬇️</Text>
 
-      {/* SECOND GREEN CARD */}
+      {/* second grey box */}
       <View style={[styles.card, { borderColor: "#97e59d" }]}>
         <Text style={styles.subtitle}>Walk</Text>
 
@@ -103,12 +106,22 @@ const styles = StyleSheet.create({
   mapContainer: { width: "100%", height: 300 },
   mapImage: { width: "100%", height: "100%" },
 
-  settingsButton: {
-    position: "absolute",
-    top: 20,
-    left: 20,
-    padding: 6,
-  },
+    settingsButton: {
+        position: 'absolute',
+        top: 20,
+        left: 20,
+        padding: 8,
+          width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: "#e0e0e0",
+        justifyContent: "center",
+        alignItems: "center",
+      },
+      settingsIcon: {
+        fontSize: 22,
+      },
+
 
   closeButton: {
     position: "absolute",

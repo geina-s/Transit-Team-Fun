@@ -9,7 +9,7 @@ export default function Screen5({ navigation }: Props) {
   return (
     <ScrollView style={styles.container}>
 
-      {/* MAP HEADER */}
+      {/* Map image */}
       <View style={styles.mapContainer}>
         <Image
           source={require('../assets/map.jpg')}
@@ -17,18 +17,27 @@ export default function Screen5({ navigation }: Props) {
           resizeMode="cover"
         />
 
-        {/* Left Settings Button */}
-        <TouchableOpacity
+        {/* Settings Icon */}
+                  <TouchableOpacity
                     style={styles.settingsButton}
-                    onPress={() => navigation.navigate("settings")}>
-                    <Text style={{ fontSize: 24 }}>⚙️</Text>
-        </TouchableOpacity>
+                    onPress={() => navigation.navigate("settings")}
+                  >
+                    <Text style={styles.settingsIcon}>⚙️</Text>
+                  </TouchableOpacity>
+
+        {/* Red Close Button */}
+        <Pressable
+              style={styles.closeButton}
+              onPress={() => navigation.navigate("Screen1")}
+                >
+                  <Text style={{ fontSize: 32, color: "white" }}>✕</Text>
+                </Pressable>
 
       </View>
 
-      {/* SEARCH + SHORTCUT BAR */}
+      {/* Search panel */}
 
-        {/* STATIC SEARCH BAR */}
+        {/* search bar */}
         <View style={styles.searchSection}>
                   <Pressable
                     style={styles.searchBar}
@@ -38,7 +47,7 @@ export default function Screen5({ navigation }: Props) {
                     <Text style={styles.searchInput}>Where to?</Text>
         </Pressable>
 
-        {/* HOME / WORK / SAVED */}
+        {/* shortcut icons */}
         <View style={styles.quickRow}>
           <TouchableOpacity style={styles.quickButton}>
             <Text style={styles.quickIcon}>🏠</Text>
@@ -57,7 +66,7 @@ export default function Screen5({ navigation }: Props) {
         </View>
       </View>
 
-      {/* DEPART NOW CHIP */}
+      {/* Depart now button */}
       <View style={styles.departRow}>
         <View style={styles.departChip}>
           <Text style={styles.departText}>Depart now</Text>
@@ -65,7 +74,7 @@ export default function Screen5({ navigation }: Props) {
         </View>
       </View>
 
-      {/* RECENT LOCATIONS HEADER */}
+      {/* Recent locations header */}
       <View style={styles.recentHeader}>
         <Text style={styles.recentTitle}>Recent Locations</Text>
         <TouchableOpacity>
@@ -73,7 +82,7 @@ export default function Screen5({ navigation }: Props) {
         </TouchableOpacity>
       </View>
 
-      {/* RECENT LOCATION CARDS */}
+      {/* Recent location cards */}
       {renderRecentLocation("Trader Joe’s", "6343 Penn Ave")}
       {renderRecentLocation("Pittsburgh International Airport", "1000 Airport Blvd")}
       {renderRecentLocation("Cathedral of Learning", "4200 Fifth Ave")}
@@ -82,7 +91,7 @@ export default function Screen5({ navigation }: Props) {
   );
 }
 
-/* REUSABLE COMPONENT */
+/* reusable component */
 function renderRecentLocation(name: string, address: string) {
   return (
     <View style={cardStyles.card}>
@@ -96,7 +105,7 @@ function renderRecentLocation(name: string, address: string) {
   );
 }
 
-/* ----------- STYLES ----------- */
+/*  STYLES  */
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#EEE' },
@@ -104,12 +113,22 @@ const styles = StyleSheet.create({
   mapContainer: { width: '100%', height: 250 },
   mapImage: { width: '100%', height: '100%' },
 
-  settingsButton: {
-    position: 'absolute',
-    top: 20,
-    left: 20,
-    padding: 6,
-  },
+    settingsButton: {
+        position: 'absolute',
+        top: 20,
+        left: 20,
+        padding: 8,
+          width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: "#e0e0e0",
+        justifyContent: "center",
+        alignItems: "center",
+      },
+      settingsIcon: {
+        fontSize: 22,
+      },
+
 
   filterButton: {
     position: 'absolute',
@@ -117,9 +136,20 @@ const styles = StyleSheet.create({
     right: 20,
     padding: 6,
   },
+   closeButton: {
+      position: "absolute",
+      top: 20,
+      right: 20,
+      backgroundColor: "#E53935",
+      width: 55,
+      height: 55,
+      borderRadius: 30,
+      justifyContent: "center",
+      alignItems: "center",
+    },
 
   searchSection: {
-    backgroundColor: '#7AB48E',
+    backgroundColor: '#C3E6D6',
     marginHorizontal: 16,
     marginTop: -40,
     borderRadius: 20,
@@ -128,7 +158,7 @@ const styles = StyleSheet.create({
 
   searchBar: {
     flexDirection: 'row',
-    backgroundColor: '#95C6A2',
+    backgroundColor: '#F0F0F0',
     borderRadius: 15,
     paddingHorizontal: 10,
     alignItems: 'center',
@@ -137,7 +167,7 @@ const styles = StyleSheet.create({
   },
 
   searchIcon: { fontSize: 20, marginRight: 8, color: 'white' },
-  searchInput: { fontSize: 16, color: 'white' },
+  searchInput: { fontSize: 16, color: 'black' },
 
   quickRow: { flexDirection: 'row', justifyContent: 'space-between' },
   quickButton: { alignItems: 'center', flex: 1 },
@@ -172,7 +202,6 @@ const styles = StyleSheet.create({
   clearText: { fontSize: 16, color: '#777' },
 });
 
-/* CARD STYLES */
 const cardStyles = StyleSheet.create({
   card: {
     flexDirection: 'row',

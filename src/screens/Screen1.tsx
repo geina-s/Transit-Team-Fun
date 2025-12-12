@@ -11,7 +11,7 @@ export default function Screen2() {
    return (
       <ScrollView style={styles.container}>
 
-        {/* MAP IMAGE */}
+        {/* Map image */}
         <View style={styles.mapContainer}>
           <Image
             source={require('../assets/map.jpg')}
@@ -24,7 +24,7 @@ export default function Screen2() {
             style={styles.settingsButton}
             onPress={() => navigation.navigate("settings")}
           >
-            <Text style={{ fontSize: 24 }}>⚙️</Text>
+            <Text style={styles.settingsIcon}>⚙️</Text>
           </TouchableOpacity>
 
 
@@ -32,7 +32,7 @@ export default function Screen2() {
           <View style={styles.greenDot} />
         </View>
 
-        {/* SEARCH + SHORTCUTS PANEL */}
+        {/* Search panel */}
         <View style={styles.searchSection}>
           <Pressable
             style={styles.searchBar}
@@ -42,7 +42,7 @@ export default function Screen2() {
             <Text style={styles.searchInput}>Where to?</Text>
           </Pressable>
 
-          {/* HOME / WORK / SAVED */}
+          {/* shortcut buttons D */}
           <View style={styles.quickRow}>
             <TouchableOpacity style={styles.quickButton}>
               <Text style={styles.quickIcon}>🏠</Text>
@@ -62,7 +62,7 @@ export default function Screen2() {
         </View>
 
 
-      {/* TRANSPORT ICONS */}
+      {/* transportation method icons  */}
       <View style={styles.transportRow}>
 
         <Pressable
@@ -90,16 +90,16 @@ export default function Screen2() {
                 </Pressable>
 
          <Pressable
-                                  style={[
-                                    styles.circleIcon,
-                                    {
-                                      backgroundColor: '#C99B8F',
-                                    }
-                                  ]}
-                                  onPress={() => navigation.navigate("Screen4")}
-                                >
-                                  <Text style={{ fontSize: 26 }}>🚲</Text>
-                 </Pressable>
+                  style={[
+                    styles.circleIcon,
+                    {
+                      backgroundColor: '#C99B8F',
+                    }
+                  ]}
+                  onPress={() => navigation.navigate("Screen4")}
+                >
+                  <Text style={{ fontSize: 26 }}>🚲</Text>
+         </Pressable>
 
       </View>
 
@@ -121,7 +121,6 @@ export default function Screen2() {
         <View style={cardStyles.timeContainer}>
           <Text style={cardStyles.timeText}>3 mins</Text>
           <Text style={cardStyles.timeText}>15 mins</Text>
-          <Text style={cardStyles.timeText}>30 mins</Text>
         </View>
       </View>
     );
@@ -156,6 +155,15 @@ export default function Screen2() {
       top: 20,
       left: 20,
       padding: 8,
+        width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: "#e0e0e0",
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    settingsIcon: {
+      fontSize: 22,
     },
 
     greenDot: {
@@ -169,7 +177,7 @@ export default function Screen2() {
     },
 
     searchSection: {
-      backgroundColor: '#7AB48E',
+      backgroundColor: '#C3E6D6',
       marginHorizontal: 16,
       marginTop: -40,
       borderRadius: 20,
@@ -179,7 +187,7 @@ export default function Screen2() {
 
     searchBar: {
       flexDirection: 'row',
-      backgroundColor: '#95C6A2',
+      backgroundColor: '#F0F0F0',
       borderRadius: 15,
       paddingHorizontal: 10,
       alignItems: 'center',
@@ -188,7 +196,7 @@ export default function Screen2() {
     },
 
     searchIcon: { fontSize: 20, marginRight: 8, color: 'white' },
-    searchInput: { flex: 1, color: 'white' },
+    searchInput: { flex: 1, color: 'black' },
 
     quickRow: { flexDirection: 'row', justifyContent: 'space-between' },
     quickButton: { alignItems: 'center', flex: 1 },
